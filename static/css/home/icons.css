@@ -1,0 +1,62 @@
+/* 冬青 OS · App 图标（前台与后台预览共用）
+   依赖变量 --mono / --os-green，后台没有时用兜底值 */
+/* ---------- App 图标（CSS 绘制，后台可换自定义图片） ---------- */
+.app-ic {
+  width: 100%;
+  height: 100%;
+  border-radius: 23%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1em;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 5px 12px rgba(0, 0, 0, 0.28);
+}
+.app-ic::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
+}
+.app-ic.img { background: none; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28); }
+.app-ic.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.app-ic.raw { background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.app-ic.raw::after { display: none; }
+.app-ic.raw img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25)); }
+.app-ic .txt { font-size: 0.42em; font-weight: 900; letter-spacing: -0.02em; }
+.ic-term { background: linear-gradient(160deg, #3a3a44, #121218); }
+.ic-term .prompt-glyph { font-family: var(--mono, ui-monospace, Menlo, monospace); font-weight: 800; font-size: 0.5em; color: var(--os-green, #3ddc97); }
+.ic-finder { background: linear-gradient(90deg, #2a8cf0 0 50%, #dceefe 50% 100%); color: #10467e; }
+.ic-finder i { color: #fff; mix-blend-mode: normal; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+.ic-safari { background: linear-gradient(180deg, #ffffff, #dfe6ef); color: #1a7cf2; }
+.ic-contacts { background: linear-gradient(180deg, #c9a77a, #8f6b45); }
+.ic-notes { background: linear-gradient(180deg, #fffaf0 0%, #f3e6c4 100%); color: #6b4a1f; }
+.ic-notes::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 22%; background: linear-gradient(180deg, #f7c948, #e9a92a); }
+.ic-notes i { position: relative; margin-top: 12%; }
+.ic-works { background: linear-gradient(160deg, #b38cff, #6d3fd8); }
+.ic-store { background: linear-gradient(160deg, #3fb6ff, #1a6bf0); }
+.ic-doc { background: linear-gradient(180deg, #ffffff 0%, #e8eef7 100%); color: #3b7be8; }   /* 访达文档放到桌面时的图标 */
+.ic-videos { background: linear-gradient(160deg, #ff8a5c, #e2402f); }
+.ic-scys { background: linear-gradient(160deg, #ffcf6b, #f08a24); }
+.ic-scys .txt { font-size: 0.4em; color: #fff; text-shadow: 0 1px 2px rgba(120, 50, 0, 0.35); }
+.ic-community { background: linear-gradient(160deg, #6ee7b7, #10a36a); }
+.ic-web { background: linear-gradient(160deg, #7dd3fc, #0284c7); }
+.ic-code { background: linear-gradient(160deg, #a78bfa, #6d28d9); }
+.ic-douyin { background: #111; }
+.ic-douyin i { text-shadow: 2px 1px 0 #fe2c55, -2px -1px 0 #25f4ee; }
+.ic-xhs { background: #ff2442; }
+.ic-bilibili { background: linear-gradient(160deg, #ff8eb3, #fb7299); }
+.ic-wechat { background: linear-gradient(160deg, #3be27f, #07c160); }
+.ic-shipinhao { background: linear-gradient(160deg, #ffb347, #fa8c16); }
+.ic-weibo { background: linear-gradient(160deg, #ff5a5a, #e6162d); }
+.ic-zhihu { background: linear-gradient(160deg, #3aa0ff, #0066ff); }
+.ic-github { background: linear-gradient(160deg, #3d444d, #1b1f24); }
+.ic-qq { background: linear-gradient(160deg, #4fcfff, #12b7f5); }
+.ic-youtube { background: linear-gradient(160deg, #ff4a4a, #e00000); }
+.ic-x { background: #000; }
+.ic-mail { background: linear-gradient(160deg, #5ab0ff, #1f6feb); }
+.ic-blog { background: linear-gradient(160deg, #ffcc4d, #f59e0b); }
+.ic-link { background: linear-gradient(160deg, #94a3b8, #475569); }
+

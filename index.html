@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script>try { if (Date.now() - (+localStorage.getItem('dq_unlock') || 0) < 108e5) document.documentElement.className += ' unlocked'; } catch (e) { }</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的小站</title>
+<meta name="description" content="我的小站，欢迎光临">
+<meta name="keywords" content="我的小站,个人网站,独立开发">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我的小站">
+<meta property="og:title" content="我的小站">
+<meta property="og:description" content="我的小站，欢迎光临">
+
+<link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/lib/fa-lite/fa-lite.css">
+<link rel="stylesheet" href="/static/css/home/os.css">
+<link rel="stylesheet" href="/static/css/home/icons.css">
+<link rel="stylesheet" href="/static/css/home/mac.css">
+<link rel="stylesheet" href="/static/css/home/article.css">
+</head>
+<body class="is-locked has-wallpaper theme-light " style="background-image:url(&#039;/uploads/images/20261127/2fb49de4306314b39d0d2be8ed89f893.webp&#039;);">
+<div class="aurora"></div>
+
+<!-- ===================== 锁屏 ===================== -->
+<div class="lockscreen lock-bold" id="lockscreen" style="--lock-mask:0.55">
+  <div class="lock-date" id="lock-date">--</div>
+  <div class="lock-time" id="lock-time">--:--</div>
+  <div class="lock-user">
+    <span class="avatar">我</span>
+    <p>我的小站</p>
+        <button class="lock-enter" id="lock-enter" type="button">进入我的小站</button>
+    <span class="lock-tip">按回车也可以进入</span>
+  </div>
+</div>
+
+<!-- ===================== 菜单栏 ===================== -->
+<header class="menubar">
+  <img class="logo-ic" src="/static/img/logo.svg" alt="">
+  <span class="app-name">我的小站 OS</span>
+  <span class="menu" data-open="term">关于</span>
+  <span class="menu" data-open="doc">文档</span>
+  <span class="menu" data-open="fx">作品</span>
+  <span class="menu" data-open="team">联系</span>
+  <span class="spacer"></span>
+  <span class="status" aria-hidden="true">
+    <svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 10.8a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z" fill="#fff"/><path d="M5.3 8.3a3.9 3.9 0 0 1 5.4 0M3 6a7.2 7.2 0 0 1 10 0M.8 3.7a10.4 10.4 0 0 1 14.4 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 25 12" width="25" height="12"><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="#fff" opacity=".5" fill="none"/><rect x="2" y="2" width="15" height="8" rx="1.8" fill="#fff"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill="#fff" opacity=".5"/></svg>
+  </span>
+  <span class="clock" id="os-clock">--:--</span>
+</header>
+
+<!-- ===================== 桌面 ===================== -->
+<main class="desktop">
+    <div class="desk-icons"></div>
+  <aside class="widget">
+    <div class="widget-head">
+      <span class="avatar">我</span>
+      <div>
+        <h2>我的小站</h2>
+        <p>站长 &middot; 独立开发者</p>
+      </div>
+    </div>
+    <p class="widget-bio">欢迎光临，随便逛逛。</p>    <div class="widget-time"><b id="w-time">--:--</b><span id="w-date"></span></div>
+  </aside>
+</main>
+
+<!-- ===================== Dock（由 mac.js 渲染） ===================== -->
+<nav class="dock"></nav>
+
+<script src="/os-data.js"></script>
+<script src="/static/js/os/parts.js"></script>
+<script src="/static/js/os/icons.js"></script>
+<script src="/static/js/os/common.js"></script>
+<script>DQ.cleanUrl();</script>
+<script src="/static/js/os/mac.js"></script>
+</body>
+</html>

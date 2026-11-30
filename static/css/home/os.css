@@ -1,0 +1,289 @@
+/* ============================================================
+   冬青 OS · 公共样式（电脑版 / 手机版共用）：变量、壁纸、锁屏、App 图标、终端
+   ============================================================ */
+:root {
+  --os-accent: #ff6b5e;          /* 冬青果的红 */
+  --os-green: #3ddc97;           /* 冬青叶的绿 */
+  --os-ink: #1c1822;
+  --os-ink-2: #57505f;
+  --os-ink-3: #8d8597;
+  --os-line: rgba(28, 24, 34, 0.12);
+  --os-win: rgba(250, 248, 252, 0.94);
+  --font: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --wallpaper:
+    radial-gradient(ellipse 60% 50% at 12% 18%, rgba(61, 220, 151, 0.42), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 88% 22%, rgba(255, 107, 94, 0.5), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 62% 95%, rgba(124, 82, 230, 0.55), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 30% 75%, rgba(40, 140, 220, 0.35), transparent 70%),
+    linear-gradient(160deg, #0b1324 0%, #12223b 45%, #1d1238 100%);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--os-ink);
+  overflow: hidden;
+  background-color: #0b1324;
+  background-image: var(--wallpaper);
+  background-size: cover;
+  background-position: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* 内置壁纸「旧报纸」：暖黄纸底 + 细颗粒 + 淡旧斑 + 四角微暗 */
+body.wp-paper {
+  background-color: #efe6cf;
+  --wallpaper:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse 30% 22% at 18% 28%, rgba(170, 130, 60, 0.07), transparent 70%),
+    radial-gradient(ellipse 26% 30% at 78% 70%, rgba(160, 120, 50, 0.08), transparent 70%),
+    radial-gradient(ellipse 22% 18% at 62% 18%, rgba(185, 145, 70, 0.06), transparent 70%),
+    radial-gradient(ellipse 85% 80% at 50% 45%, transparent 55%, rgba(120, 88, 38, 0.2) 100%),
+    linear-gradient(165deg, #f4ecd8 0%, #efe4c9 45%, #e8d9b8 100%);
+  background-size: 220px 220px, cover, cover, cover, cover, cover;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+body.wp-paper .aurora { display: none; }
+body.wp-paper .lockscreen { background-size: 220px 220px, cover, cover, cover, cover, cover; background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat; }
+
+/* ---------- 浅色主题（浅色壁纸时文字换成深色） ---------- */
+body.theme-light { --ink-on-wall: #3a3226; }
+.theme-light .lockscreen { color: var(--ink-on-wall); }
+.theme-light .lockscreen::before { background: rgba(255, 250, 238, var(--lock-mask, 0.3)); }
+.theme-light .lock-date, .theme-light .lock-time, .theme-light .lock-user p { text-shadow: none; }
+.theme-light .lock-user .avatar { border-color: rgba(255, 255, 255, 0.9); box-shadow: 0 8px 22px rgba(90, 64, 24, 0.22); }
+.theme-light .lock-enter { color: var(--ink-on-wall); background: rgba(255, 255, 255, 0.5); border-color: rgba(90, 64, 24, 0.2); }
+.theme-light .lock-enter:hover { background: rgba(255, 255, 255, 0.75); }
+
+/* 后台上传了壁纸时由模板设置 body.has-wallpaper + 内联 background-image */
+body.has-wallpaper { background-size: cover; background-position: center; background-repeat: no-repeat; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+img { -webkit-user-drag: none; user-select: none; }
+input, textarea { user-select: text; -webkit-user-select: text; }
+
+/* 壁纸上缓慢漂浮的光斑，让背景"活"起来 */
+.aurora {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(61, 220, 151, 0.16), transparent 30%),
+    radial-gradient(circle at 70% 60%, rgba(255, 107, 94, 0.14), transparent 28%);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;   /* 单独合成层，动画不触发重绘 */
+}
+body.has-wallpaper .aurora { display: none; }
+@keyframes aurora-drift {
+  0% { transform: translate3d(-4%, -2%, 0) rotate(0deg); }
+  100% { transform: translate3d(4%, 3%, 0) rotate(8deg); }
+}
+
+/* ---------- 锁屏 ---------- */
+/* 3 小时内解锁过：页面头部的小脚本加上 .unlocked，锁屏直接不显示 */
+.unlocked .lockscreen { display: none; }
+.lockscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #0b1324;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.lockscreen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 16, var(--lock-mask, 0.3));   /* 暗度后台可调 */
+}
+.lockscreen > * { position: relative; }
+.lockscreen.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.lock-date {
+  margin-top: 11vh;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  text-shadow: 0 2px 14px rgba(10, 5, 40, 0.4);
+}
+.lock-time {
+  font-size: clamp(72px, 13vw, 132px);
+  font-weight: 800;
+  line-height: 1.1;
+  min-width: 3.2em;           /* 88:88 预留宽度，数字变化不跳动 */
+  text-align: center;
+  text-shadow: 0 6px 36px rgba(10, 5, 40, 0.45);
+}
+.lock-thin .lock-time { font-weight: 200; letter-spacing: 0.02em; }
+.lock-mono .lock-time { font-family: var(--mono); font-weight: 600; letter-spacing: -0.03em; }
+.lock-sign { font-weight: 400 !important; font-size: 13px !important; opacity: 0.78; white-space: normal !important; max-width: 80vw; text-align: center; }
+.lock-user {
+  margin-top: auto;
+  margin-bottom: 9vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lock-user .avatar { width: 78px; height: 78px; font-size: 32px; border: 2px solid rgba(255, 255, 255, 0.55); box-shadow: 0 10px 30px rgba(10, 5, 40, 0.45); }
+.lock-user p {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(10, 5, 40, 0.5);
+}
+.lock-enter {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.lock-enter:hover { background: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+.lock-tip { font-size: 12px; opacity: 0.55; letter-spacing: 0.1em; }
+
+/* ---------- 头像（没上传时显示名字首字） ---------- */
+.avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(145deg, #2fbf7f, #127a55);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- 终端（两端共用） ---------- */
+.term-body {
+  padding: 18px 20px 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.9;
+  color: #d8d2e4;
+}
+.term-body, .term-body * { user-select: text; -webkit-user-select: text; }
+.term-body .ln { white-space: pre-wrap; word-break: break-all; }
+.term-body .prompt { color: var(--os-green); font-weight: 700; }
+.term-body .cmd { color: #fff; }
+.term-body .hl { color: var(--os-accent); font-weight: 700; }
+.term-body .dim { color: #6f6781; }
+.term-body .ok { color: var(--os-green); }
+.term-body a.hl:hover { text-decoration: underline; }
+.term-logo { color: var(--os-accent); font-weight: 700; line-height: 1.35; margin: 8px 0; font-size: 12px; white-space: pre; }
+.term-inline { display: flex; align-items: center; }
+.term-in {
+  flex: 1;
+  min-width: 40px;
+  background: none;
+  border: 0;
+  outline: none;
+  font: inherit;
+  color: #fff;
+  caret-color: var(--os-green);
+  padding: 0;
+}
+
+/* ---------- 应用：裁剪显示网页的一部分 ---------- */
+.crop-fit { flex: 1; width: 100%; height: 100%; min-height: 0; overflow: hidden; position: relative; }
+.crop-box { position: relative; overflow: hidden; transform-origin: 0 0; }
+.frame-loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 13px; color: #8d8597; letter-spacing: 0.1em; pointer-events: none; animation: frame-blink 1.2s ease-in-out infinite; }
+@keyframes frame-blink { 50% { opacity: 0.35; } }
+.frame-loading + iframe { opacity: 0; transition: opacity 0.25s ease; }
+.frame-loading + iframe.loaded { opacity: 1; }
+.crop-box .frame-shield { position: absolute; inset: 0; z-index: 1; }
+.crop-box iframe { position: absolute; border: 0; max-width: none; min-height: 0 !important; }
+
+/* ---------- 视频封面占位（没传封面时按序号配色） ---------- */
+.cover-ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, 0.85); }
+.cover-ph-0 { background: linear-gradient(135deg, #173e5e, #1f5fd0); }
+.cover-ph-1 { background: linear-gradient(135deg, #6b2240, #b8265c); }
+.cover-ph-2 { background: linear-gradient(135deg, #123f2c, #1a9d56); }
+.cover-ph-3 { background: linear-gradient(135deg, #5e2c12, #f06a13); }
+.cover-ph-4 { background: linear-gradient(135deg, #3b1f4e, #8a3fc0); }
+.cover-ph-5 { background: linear-gradient(135deg, #143a3a, #1c9e96); }
+.cover-ph-6 { background: linear-gradient(135deg, #4e3a10, #c9931c); }
+
+/* ---------- 视频预览（Quick Look） ---------- */
+.quicklook {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(8, 6, 14, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.quicklook.open { opacity: 1; pointer-events: auto; }
+.ql-card {
+  position: relative;
+  width: min(900px, 100%);
+  border-radius: 18px;
+  background: rgba(18, 16, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 36px 110px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.quicklook.open .ql-card { animation: ql-pop 0.28s cubic-bezier(0.18, 0.82, 0.22, 1) both; }
+@keyframes ql-pop {
+  0% { opacity: 0; transform: translateY(18px) scale(0.86); filter: blur(8px); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.015); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.ql-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 0;
+  font-size: 19px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.ql-stage { position: relative; aspect-ratio: 16 / 9; background: #08070b; }
+.ql-stage iframe, .ql-stage img { width: 100%; height: 100%; display: block; border: 0; object-fit: contain; }
+.ql-meta { display: flex; align-items: center; gap: 12px; padding: 13px 18px 15px; color: #fff; }
+.ql-meta b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.ql-meta a {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.ql-meta a:hover { background: rgba(255, 255, 255, 0.24); }
+
